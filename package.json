@@ -1,0 +1,103 @@
+{
+  "name": "merge-conflict-ai-extension",
+  "displayName": "AI Merge Conflict Resolver",
+  "description": "Use DeepSeek + LangGraph to resolve Git merge conflicts with preview, explanations and chat-style adjustments.",
+  "version": "0.0.1",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:mergeConflictAI.resolveCurrentFile",
+    "onCommand:mergeConflictAI.showChatView",
+    "onView:mergeConflictAIChatView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mergeConflictAI.resolveCurrentFile",
+        "title": "AI: Resolve Merge Conflicts in Current File"
+      },
+      {
+        "command": "mergeConflictAI.showChatView",
+        "title": "AI: Show Merge Assistant"
+      },
+      {
+        "command": "mergeConflictAI.acceptPreview",
+        "title": "AI: Accept Merge Preview"
+      },
+      {
+        "command": "mergeConflictAI.rejectPreview",
+        "title": "AI: Reject Merge Preview"
+      },
+      {
+        "command": "mergeConflictAI.openPreview",
+        "title": "AI: Reopen Merge Preview"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mergeConflictAI-activitybar",
+          "title": "AI Merge",
+          "icon": "codicon-comment"
+        }
+      ]
+    },
+    "views": {
+      "mergeConflictAI-activitybar": [
+        {
+          "id": "mergeConflictAIChatView",
+          "name": "AI Merge Assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "AI Merge Conflict Resolver",
+      "properties": {
+        "mergeConflictAI.apiKey": {
+          "type": "string",
+          "description": "API key for DeepSeek (or compatible) model.",
+          "default": "",
+          "markdownDescription": "Your DeepSeek API key. It is stored locally in VS Code settings."
+        },
+        "mergeConflictAI.baseUrl": {
+          "type": "string",
+          "description": "Base URL of the DeepSeek-compatible API endpoint.",
+          "default": "https://api.deepseek.com"
+        },
+        "mergeConflictAI.model": {
+          "type": "string",
+          "description": "Model name to use for conflict resolution.",
+          "default": "deepseek-chat"
+        },
+        "mergeConflictAI.temperature": {
+          "type": "number",
+          "description": "Sampling temperature for the model.",
+          "default": 0.2
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "^0.2.39",
+    "node-fetch": "^3.3.2"
+  }
+}
